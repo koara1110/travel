@@ -97,7 +97,6 @@ function buildTopCard(rank, { pref, data }) {
   head.appendChild(el("span", "top-card__rank", String(rank)));
   const titles = el("div", "top-card__titles");
   titles.appendChild(el("h3", "top-card__pref", pref));
-  const totalScore = computeTotalScore(data);
 
   const scoreText = el(
     "p",
