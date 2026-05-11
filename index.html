@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行き時 — 旅のベストタイミング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__bg" aria-hidden="true"></div>
+    <div class="header__inner">
+      <p class="header__badge">TRIP TIMING</p>
+      <h1 class="header__title">
+        <span class="header__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/>
+          </svg>
+        </span>
+        行き時
+      </h1>
+      <p class="header__tagline">旅行月から、いま行きやすい都道府県がわかる</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+
+      <section class="card card--search" aria-label="検索条件">
+        <div class="card__search-text">
+          <h2 class="card__heading">旅行する月</h2>
+          <p class="card__lead">月を選ぶと、47都道府県をおすすめ度順に並べ、上位5件は詳しく表示します。</p>
+        </div>
+
+        <div class="field field--month-only">
+          <label class="field__label" for="monthSelect">月</label>
+          <div class="select-wrap">
+            <select id="monthSelect" class="select"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card now-card" aria-label="今のおすすめ">
+        <div class="now-card__head">
+          <h2 class="now-card__title">今のおすすめ</h2>
+          <p class="now-card__note">今月に行きやすい都道府県TOP3</p>
+        </div>
+        <div id="nowTop" class="now-top"></div>
+      </section>
+
+      <div id="resultWrap" class="result-wrap hidden" aria-live="polite">
+        <div class="result-wrap__head">
+          <p class="result-wrap__eyebrow">ランキング</p>
+          <h2 id="resultTitle" class="result-wrap__title"></h2>
+          <p class="result-wrap__note">並び：おすすめ度（星）が高い順。同率のときはストレス指数が低い順。</p>
+        </div>
+
+        <div id="top5" class="top5"></div>
+
+        <section class="card card--rest" aria-label="その他の都道府県">
+          <h3 class="rest__heading">その他の都道府県<span class="rest__sub">（おすすめ順・6位〜）</span></h3>
+          <ul id="restList" class="rest-list"></ul>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <button type="button" id="monthFab" class="month-fab" aria-label="旅行する月を選ぶ">
+    <span class="month-fab__icon">📅</span>
+    <span class="month-fab__text">月を変更</span>
+  </button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
